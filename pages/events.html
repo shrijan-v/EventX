@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse upcoming EventX hackathons, workshops and conferences.">
+  <title>Events | EventX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a href="../index.html" class="logo">EVENTX</a><ul><li><a href="../index.html">Home</a></li><li><a href="events.html" aria-current="page">Events</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul><a href="register.html" class="nav-button">Register Now</a></nav></header>
+<main class="events-page">
+  <section class="events-heading"><span class="eyebrow">DISCOVER YOUR NEXT EXPERIENCE</span><h1>Explore <span>Events.</span></h1><p>Discover hackathons, workshops and conferences. Find an experience that inspires you.</p></section>
+  <section class="events-controls" aria-label="Find events"><input type="search" id="eventSearch" placeholder="Search events..." aria-label="Search events"><select id="categoryFilter" aria-label="Filter by category"><option value="all">All Categories</option><option value="Hackathon">Hackathons</option><option value="Workshop">Workshops</option><option value="Conference">Conferences</option><option value="AI &amp; ML">AI &amp; ML</option></select></section>
+  <section class="events-grid" id="eventsGrid" aria-live="polite"></section><p id="noEvents" class="no-events" hidden>No events found. Try another search.</p>
+</main>
+<footer><p>© 2026 EventX. All rights reserved. · <a href="contact.html">Get in touch</a></p></footer>
+<script src="../js/events-data.js" defer></script><script src="../js/events.js" defer></script><script src="../js/winter.js" defer></script>
+</body></html>

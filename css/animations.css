@@ -1,0 +1,287 @@
+/* EVENTX ANIMATIONS */
+
+.hero {
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =====================================
+   ANIME WINTER ATMOSPHERE
+===================================== */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #07111F;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-color: #07111F;
+    background-image:
+        linear-gradient(180deg, rgba(4, 10, 21, .10) 0%, rgba(4, 10, 21, .12) 58%, rgba(4, 10, 21, .28) 100%),
+        url("https://i.pinimg.com/736x/cf/ac/e1/cface161389a6785f64d2a2dccecde52.jpg");
+    background-position: center, center;
+    background-size: cover, cover;
+    background-repeat: no-repeat;
+    filter: saturate(1.12) brightness(1.08);
+    transform: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 78% 22%, rgba(82, 160, 255, .12), transparent 30%),
+        radial-gradient(ellipse at 12% 76%, rgba(110, 105, 216, .10), transparent 34%),
+        linear-gradient(180deg, rgba(4, 10, 21, .02), rgba(4, 10, 21, .18));
+    background-size: 170% 170%, 170% 170%, 100% 100%;
+    animation: auroraDrift 18s ease-in-out infinite alternate;
+}
+
+.winter-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body > main,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes winterSkyDrift {
+    from { transform: scale(1) translate3d(-.3%, 0, 0); }
+    to { transform: scale(1.035) translate3d(.3%, -.2%, 0); }
+}
+
+@keyframes auroraDrift {
+    from { background-position: 0% 0%, 100% 100%, center; opacity: .7; }
+    to { background-position: 100% 40%, 0% 55%, center; opacity: 1; }
+}
+
+.hero h1,
+.info-page h1 {
+    animation: winterTitleGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes winterTitleGlow {
+    from { text-shadow: 0 0 18px rgba(145, 211, 255, .10); }
+    to { text-shadow: 0 0 30px rgba(145, 211, 255, .36); }
+}
+
+/* =====================================
+   PREMIUM EVENT CARD EFFECTS
+===================================== */
+
+/* These selectors cover common event-card names.
+   We will match the exact class in your HTML. */
+
+.event-card,
+.event-item,
+.event-card-wrapper,
+[data-event-card] {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(145deg, rgba(13, 30, 52, .94), rgba(7, 17, 32, .92));
+
+    border: 1px solid rgba(112, 191, 255, .34);
+
+    backdrop-filter: blur(14px) saturate(130%);
+    box-shadow: 0 12px 34px rgba(0, 6, 18, .30), inset 0 1px rgba(200, 231, 255, .08);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform .45s cubic-bezier(.2,.8,.2,1),
+        box-shadow .45s ease,
+        border-color .45s ease;
+    animation: cardFloat 6.2s ease-in-out infinite;
+}
+
+.event-card:nth-child(3n + 2),
+.event-item:nth-child(3n + 2),
+.event-card-wrapper:nth-child(3n + 2),
+[data-event-card]:nth-child(3n + 2) { animation-delay: -2s; }
+
+.event-card:nth-child(3n),
+.event-item:nth-child(3n),
+.event-card-wrapper:nth-child(3n),
+[data-event-card]:nth-child(3n) { animation-delay: -4s; }
+
+@keyframes cardFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+}
+
+/* Animated neon border */
+
+.event-card::before,
+.event-item::before,
+.event-card-wrapper::before,
+[data-event-card]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        120deg,
+        #54A8FF,
+        #8580F0,
+        #BDEBFF,
+        #54A8FF
+    );
+
+    background-size: 300% 300%;
+
+    animation: neonFlow 5s linear infinite;
+
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .4s ease;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+@keyframes neonFlow {
+    to {
+        background-position: 300% 50%;
+    }
+}
+
+.event-card:hover,
+.event-item:hover,
+.event-card-wrapper:hover,
+[data-event-card]:hover {
+    border-color: #8FD7FF;
+    animation-play-state: paused;
+    translate: 0 -5px;
+
+    box-shadow:
+        0 18px 44px rgba(0, 9, 25, .36),
+        0 0 26px rgba(76, 157, 255, .24);
+}
+
+.event-card:hover::before,
+.event-item:hover::before,
+.event-card-wrapper:hover::before,
+[data-event-card]:hover::before {
+    opacity: 1;
+}
+
+/* Event image zoom */
+
+.event-card img,
+.event-item img,
+.event-card-wrapper img,
+[data-event-card] img {
+    transition:
+        transform .65s ease,
+        filter .5s ease;
+}
+
+.event-card:hover img,
+.event-item:hover img,
+.event-card-wrapper:hover img,
+[data-event-card]:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.12) saturate(1.15);
+}
+
+/* Glowing buttons */
+
+.event-card button,
+.event-card a,
+.event-item button,
+.event-item a {
+    transition: .3s ease;
+}
+
+.event-card button:hover,
+.event-card a:hover,
+.event-item button:hover,
+.event-item a:hover {
+    box-shadow: 0 0 22px rgba(77, 155, 255, .48);
+}
+
+.info-card,
+.info-box,
+.contact-panel {
+    background: linear-gradient(145deg, rgba(13, 30, 52, .94), rgba(7, 17, 32, .92));
+    border-color: rgba(112, 191, 255, .34);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 28px rgba(0, 6, 18, .28), inset 0 1px rgba(200, 231, 255, .08);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.info-page .info-cards .info-card,
+.contact-page .contact-layout .contact-panel,
+.details-wrapper .details-info .info-box {
+    background: linear-gradient(145deg, rgba(13, 30, 52, .94), rgba(7, 17, 32, .92));
+    border: 1px solid rgba(112, 191, 255, .34);
+}
+
+.info-card:hover,
+.info-box:hover,
+.contact-panel:hover {
+    transform: translateY(-5px);
+    border-color: rgba(143, 215, 255, .65);
+    box-shadow: 0 16px 36px rgba(39, 117, 215, .24);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after,
+    .hero h1,
+    .info-page h1,
+    .event-card::before,
+    .event-item::before,
+    .event-card,
+    .info-card,
+    .info-box,
+    .contact-panel {
+        animation: none !important;
+    }
+
+    .info-card,
+    .info-box,
+    .contact-panel { transition: none !important; }
+
+    .winter-snow { display: none; }
+}

@@ -1,0 +1,294 @@
+
+/* =================================
+   EVENTX FUTURISTIC DESIGN SYSTEM
+================================= */
+
+:root {
+    --bg-primary: #07111F;
+    --bg-secondary: #101E32;
+    --blue: #438DFF;
+    --purple: #7168D8;
+    --ice: #8FD7FF;
+    --lavender: #B8B8FF;
+    --white: #F1F6FF;
+    --text-secondary: #C2D0E4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 17, 31, .78);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(143, 215, 255, .2);
+}
+
+nav {
+    max-width: 1300px;
+    margin: auto;
+    min-height: 80px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+nav ul a {
+    color: var(--text-secondary);
+    font-size: 16px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: var(--white);
+}
+
+/* BUTTONS */
+
+.nav-button,
+.primary-button,
+.event-button {
+    display: inline-block;
+    background: linear-gradient(120deg, var(--blue), var(--purple));
+    color: white;
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-button:hover,
+.primary-button:hover,
+.event-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(105,85,255,.45);
+}
+
+/* HOME HERO */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    max-width: 950px;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+    background: linear-gradient(100deg, #F4F8FF, #A9DFFF, #B9B9FF);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+/* EVENTS PAGE */
+
+.events-page {
+    max-width: 1250px;
+    margin: auto;
+    padding: 90px 5%;
+}
+
+.events-heading {
+    max-width: 790px;
+    margin: 0 auto 45px;
+    padding: 25px 30px;
+    text-align: center;
+    border: 1px solid rgba(143, 215, 255, .25);
+    border-radius: 22px;
+    background: rgba(7, 17, 31, .58);
+    box-shadow: 0 14px 40px rgba(0, 5, 18, .18);
+    backdrop-filter: blur(7px);
+}
+
+.eyebrow {
+    color: #A7DDFB;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.events-heading h1 {
+    font-size: clamp(42px, 6vw, 65px);
+    margin: 18px 0;
+}
+
+.events-heading h1 span {
+    color: #AFC3FF;
+}
+
+.events-heading p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.events-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.events-controls input,
+.events-controls select {
+    padding: 16px;
+    background: rgba(11, 25, 44, .88);
+    border: 1px solid rgba(143, 215, 255, .28);
+    border-radius: 10px;
+    color: #F1F6FF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.events-controls input {
+    flex: 1;
+}
+
+.events-controls select {
+    min-width: 200px;
+}
+
+.events-controls input:focus,
+.events-controls select:focus {
+    outline: 1px solid var(--blue);
+}
+
+/* EVENT CARDS */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.event-card {
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(14, 31, 53, .95), rgba(8, 18, 34, .94));
+    border: 1px solid rgba(112, 191, 255, .34);
+    border-radius: 17px;
+    transition: .35s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    border-color: #80D5FF;
+    box-shadow: 0 15px 40px rgba(32, 125, 255, .24);
+}
+
+.event-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+
+.event-card-content {
+    padding: 24px;
+}
+
+.event-category {
+    display: inline-block;
+    background: rgba(74, 153, 255, .16);
+    color: #BCEAFF;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.event-card h2 {
+    color: #F1F6FF;
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 17px 0 12px;
+}
+
+.event-card p {
+    color: #CBD8EB;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.event-meta {
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.event-button {
+    margin-top: 12px;
+}
+
+.no-events {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 50px 10px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-secondary);
+    border-top: 1px solid rgba(143, 215, 255, .16);
+}

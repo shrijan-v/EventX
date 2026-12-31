@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Details | EventX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .details-wrapper { max-width: 1000px; padding: 50px 5%; color: var(--white); }
+        .details-content { color: var(--text-secondary); }
+        .details-content h1, .details-content h2 { color: var(--white); }
+        .details-image { display: block; }
+        .details-content h2 { margin-top: 32px; }
+        .details-content p { color: var(--text-secondary); }
+        .details-info { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        .info-box { background: #0D1E34; border: 1px solid rgba(112,191,255,.3); }
+        .info-box strong { color: #A9DFFF; }
+        .details-content .agenda { padding-left: 22px; }
+        .details-content .agenda li { color: var(--text-secondary); }
+        .details-wrapper {
+            max-width: 950px;
+            margin: 60px auto;
+            padding: 25px;
+        }
+
+        .details-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .details-content {
+            padding: 25px 0;
+        }
+
+        .details-content h1 {
+            font-size: 35px;
+            margin: 15px 0;
+        }
+
+        .details-content p {
+            line-height: 1.8;
+            margin: 12px 0;
+        }
+
+        .details-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .info-box {
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(143,215,255,0.08);
+        }
+
+        .agenda li {
+            margin: 12px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .details-info {
+                grid-template-columns: 1fr;
+            }
+
+            .details-image {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header><nav aria-label="Main navigation">
+        <a href="../index.html" class="logo">EVENTX</a>
+        <ul><li><a href="../index.html">Home</a></li><li><a href="events.html" aria-current="page">Events</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+        <a href="register.html" class="nav-button">Register Now</a>
+    </nav></header>
+
+    <main class="details-wrapper" id="eventDetails">
+
+        <p>Loading event details...</p>
+
+    </main>
+
+    <footer><p>© 2026 EventX. All rights reserved. · <a href="contact.html">Get in touch</a></p></footer>
+    <script src="../js/events-data.js" defer></script>
+    <script src="../js/event-details.js" defer></script>
+    <script src="../js/winter.js" defer></script>
+
+</body>
+</html>
