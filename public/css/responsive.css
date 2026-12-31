@@ -1,0 +1,58 @@
+/* EVENTX RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .events-page {
+        padding: 55px 5%;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .events-controls {
+        flex-direction: column;
+    }
+
+    .events-controls select {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+}
+.agenda { padding-left: 1.4rem; }
+.details-wrapper, .events-heading { overflow-wrap: anywhere; }
+.events-controls input { min-width: 0; }
+@media (max-width: 720px) {
+    nav { flex-wrap: wrap; justify-content: space-between; gap: 15px 6px; }
+    nav ul { width: 100%; order: 1; justify-content: center; font-size: 14px; }
+    .nav-button { padding: 11px 12px; font-size: 14px; }
+    .events-heading h1 { font-size: 36px; }
+    header { position: relative; }
+}

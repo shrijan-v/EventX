@@ -1,0 +1,271 @@
+/* EVENTX ANIMATIONS */
+
+.hero {
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =====================================
+   EVENTX PREMIUM ANIME BACKGROUND
+===================================== */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #080615;
+}
+
+/* Background artwork */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 3, 18, .75),
+            rgba(10, 5, 30, .40),
+            rgba(5, 3, 18, .75)
+        ),
+        radial-gradient(ellipse at 20% 15%, #2448a5, #27104a 55%, #080615)
+        center center / cover no-repeat;
+
+    animation: animeBackgroundZoom 25s ease-in-out infinite alternate;
+}
+
+@keyframes animeBackgroundZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.09);
+    }
+}
+
+/* Purple atmospheric glow */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 15% 30%,
+            rgba(157, 49, 255, .16),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 65%,
+            rgba(35, 85, 255, .13),
+            transparent 35%
+        );
+}
+
+/* =====================================
+   FLOATING SAKURA PETALS
+===================================== */
+
+.sakura-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.sakura-petal {
+    position: absolute;
+    top: -30px;
+    width: 12px;
+    height: 17px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd0ed,
+        #e76bc5
+    );
+
+    border-radius: 100% 0 100% 0;
+
+    opacity: .75;
+
+    filter: drop-shadow(0 0 5px #ed78dd);
+
+    animation: sakuraFall linear infinite;
+}
+
+@keyframes sakuraFall {
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .8;
+    }
+
+    50% {
+        transform: translate3d(70px, 50vh, 0) rotate(180deg);
+    }
+
+    100% {
+        transform: translate3d(-60px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   PREMIUM EVENT CARD EFFECTS
+===================================== */
+
+/* These selectors cover common event-card names.
+   We will match the exact class in your HTML. */
+
+.event-card,
+.event-item,
+.event-card-wrapper,
+[data-event-card] {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: rgba(17, 12, 34, .84);
+
+    border: 1px solid rgba(183, 103, 255, .35);
+
+    backdrop-filter: blur(12px);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform .45s cubic-bezier(.2,.8,.2,1),
+        box-shadow .45s ease,
+        border-color .45s ease;
+}
+
+/* Animated neon border */
+
+.event-card::before,
+.event-item::before,
+.event-card-wrapper::before,
+[data-event-card]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        120deg,
+        #a855f7,
+        #ec4899,
+        #38bdf8,
+        #a855f7
+    );
+
+    background-size: 300% 300%;
+
+    animation: neonFlow 5s linear infinite;
+
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .4s ease;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+@keyframes neonFlow {
+    to {
+        background-position: 300% 50%;
+    }
+}
+
+.event-card:hover,
+.event-item:hover,
+.event-card-wrapper:hover,
+[data-event-card]:hover {
+    border-color: #d879ff;
+
+    box-shadow:
+        0 15px 40px rgba(153, 50, 255, .25),
+        0 0 22px rgba(214, 91, 255, .18);
+}
+
+.event-card:hover::before,
+.event-item:hover::before,
+.event-card-wrapper:hover::before,
+[data-event-card]:hover::before {
+    opacity: 1;
+}
+
+/* Event image zoom */
+
+.event-card img,
+.event-item img,
+.event-card-wrapper img,
+[data-event-card] img {
+    transition:
+        transform .65s ease,
+        filter .5s ease;
+}
+
+.event-card:hover img,
+.event-item:hover img,
+.event-card-wrapper:hover img,
+[data-event-card]:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.12) saturate(1.15);
+}
+
+/* Glowing buttons */
+
+.event-card button,
+.event-card a,
+.event-item button,
+.event-item a {
+    transition: .3s ease;
+}
+
+.event-card button:hover,
+.event-card a:hover,
+.event-item button:hover,
+.event-item a:hover {
+    box-shadow: 0 0 18px rgba(190, 80, 255, .65);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .sakura-petal,
+    .event-card::before,
+    .event-item::before {
+        animation: none !important;
+    }
+}

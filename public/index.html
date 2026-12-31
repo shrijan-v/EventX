@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Events | EventX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="/index.html" class="logo">EVENTX</a>
+
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/#events">Events</a></li>
+            <li><a href="/pages/about.html">About</a></li>
+            <li><a href="/pages/contact.html">Contact</a></li>
+        </ul>
+
+        <a data-register href="/pages/register.html" class="nav-button">Register Now</a>
+    </nav>
+</header>
+
+<main class="events-page">
+
+    <section class="events-heading">
+        <span class="eyebrow">DISCOVER YOUR NEXT EXPERIENCE</span>
+
+        <h1>Explore <span>Events.</span></h1>
+
+        <p>
+            Discover hackathons, workshops and conferences.
+            Find an experience that inspires you.
+        </p>
+    </section>
+
+    <section id="events" class="events-controls" style="scroll-margin-top: 100px">
+
+        <input
+            type="search"
+            id="eventSearch"
+            placeholder="Search events..."
+            aria-label="Search events"
+        >
+
+        <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Hackathon">Hackathons</option>
+            <option value="Workshop">Workshops</option>
+            <option value="Conference">Conferences</option>
+            <option value="AI & ML">AI & ML</option>
+        </select>
+
+    </section>
+
+    <section class="events-grid" id="eventsGrid">
+
+        <!-- JavaScript will display events here -->
+
+    </section>
+
+    <p id="noEvents" class="no-events" hidden>
+        No events found. Try another search.
+    </p>
+
+</main>
+
+<script src="/js/events-data.js" defer></script>
+<script src="/js/events.js" defer></script>
+<footer>
+    <p>© 2026 EventX. All rights reserved.</p>
+</footer>
+
+<script src="/js/registration.js" defer></script>
+<script src="/js/animations.js" defer></script>
+</body>
+</html>
